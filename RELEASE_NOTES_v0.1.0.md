@@ -20,11 +20,12 @@ This is the inaugural release.
 - **MCP client** — stdio (dev) and streamable-http (production)
 - **Self-correction** — retries on SQL errors and timeouts (up to 3 attempts)
 - **Interactive chat REPL** — in-session memory, schema cache, Rich step panels
-- **Intent routing** — analytics vs conversational vs meta with fast-path bypass
-- **Intent heuristics** — safety net for schema/table listing queries
+- **Intent routing** — analytics, conversational, meta, and off_scope with fast-path bypass
+- **Intent heuristics** — safety net for schema/table listing and off-topic requests
+- **Langfuse observability** — optional OpenTelemetry + OpenInference tracing (disabled by default)
 - **Dual LLM** — OpenAI and Anthropic via configuration
 - **Timeout protection** — five-layer defense against runaway queries
-- **42 unit tests**
+- **60 unit tests**
 
 ---
 
@@ -34,7 +35,7 @@ This is the inaugural release.
 User → super-analyst (LangGraph) → psql-mcp (MCP) → PostgreSQL
 ```
 
-Intent routing sends conversational/meta messages to a fast path (no SQL/MCP). Analytics questions use the full pipeline.
+Intent routing sends conversational, meta, and off_scope messages to a fast path (no SQL/MCP). Analytics questions use the full pipeline.
 
 See [docs/architecture.md](docs/architecture.md) for the full graph diagram.
 
@@ -101,6 +102,7 @@ Not applicable for v0.1.0. See [CHANGELOG.md](CHANGELOG.md) for future versions.
 | [docs/operations.md](docs/operations.md) | Dev and production deployment |
 | [docs/security.md](docs/security.md) | Production checklist |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Common errors |
+| [docs/observability.md](docs/observability.md) | Langfuse tracing (optional) |
 
 ---
 

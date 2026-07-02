@@ -25,6 +25,7 @@ def init_observability(settings: Settings | None = None) -> None:
 
     settings = settings or get_settings()
     _initialized = True
+    _enabled = False
 
     if not settings.langfuse_enabled:
         return

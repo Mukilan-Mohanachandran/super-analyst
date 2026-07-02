@@ -49,6 +49,19 @@ On Windows, use a full path for `MCP_SERVER_DIR`. On Linux/macOS:
 MCP_SERVER_DIR=/path/to/custom-psql-mcp-server
 ```
 
+# Langfuse observability (optional)
+
+Tracing is **disabled by default**. To send traces to [Langfuse](https://langfuse.com) (cloud or self-hosted):
+
+```env
+LANGFUSE_ENABLED=true
+LANGFUSE_PUBLIC_KEY=pk-lf-...
+LANGFUSE_SECRET_KEY=sk-lf-...
+LANGFUSE_BASE_URL=http://localhost:3000
+```
+
+`LANGFUSE_ENABLED=true` is required — keys alone are not enough. See [observability.md](observability.md) for full setup.
+
 See [configuration.md](configuration.md) for all options.
 
 ---
@@ -60,7 +73,7 @@ uv run python scripts/verify_setup.py
 uv run pytest tests -v
 ```
 
-Expected: all checks pass and 42 tests green.
+Expected: all checks pass and 60 tests green.
 
 ---
 
@@ -96,5 +109,6 @@ See [chat-interface.md](chat-interface.md) for REPL commands.
 |------|----------|
 | Understand the architecture | [architecture.md](architecture.md) |
 | Tune environment variables | [configuration.md](configuration.md) |
+| Enable Langfuse tracing | [observability.md](observability.md) |
 | Deploy for production | [operations.md](operations.md) |
 | Fix errors | [troubleshooting.md](troubleshooting.md) |

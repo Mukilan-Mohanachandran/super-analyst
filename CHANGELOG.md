@@ -17,10 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
-- Production documentation suite under `docs/` (9 topic guides)
+- Production documentation suite under `docs/` (10 topic guides including observability)
 - Documentation hub with recommended reading order
 - Trimmed release notes; README slimmed to landing page
 - `scripts/verify_setup.py` for local setup checks
+- MIT LICENSE
 
 ### Planned (Phase 2 candidates)
 
@@ -28,7 +29,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Multi-data-source routing
 - FastAPI web UI / streaming chat API
 - Persistent chat history across sessions
-- LangSmith tracing integration
 
 ---
 

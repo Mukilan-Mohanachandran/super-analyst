@@ -1,6 +1,6 @@
 # super-analyst Documentation
 
-Welcome to the **super-analyst v0.1.0** documentation. This guide covers installation, architecture, configuration, the agent workflow, chat interface, MCP integration, operations, security, and troubleshooting.
+Welcome to the **super-analyst v0.1.0** documentation. This guide covers installation, architecture, configuration, the agent workflow, chat interface, MCP integration, operations, security, observability, and troubleshooting.
 
 **Current release:** v0.1.0
 

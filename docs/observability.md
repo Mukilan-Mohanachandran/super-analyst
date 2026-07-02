@@ -4,6 +4,8 @@ Production tracing and metrics for **super-analyst** using [Langfuse](https://la
 
 Observability is **disabled by default**. Enable it when you have a Langfuse project (cloud or self-hosted).
 
+> **Important:** Set `LANGFUSE_ENABLED=true`. Public/secret keys and `LANGFUSE_BASE_URL` alone are not enough — without the master switch, no traces are sent.
+
 ---
 
 ## Quick start

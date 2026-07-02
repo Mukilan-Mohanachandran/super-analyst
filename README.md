@@ -40,6 +40,7 @@ uv run super-analyst chat
 | [Getting Started](docs/getting-started.md) | Install through first query |
 | [Architecture](docs/architecture.md) | System design and graph |
 | [Configuration](docs/configuration.md) | All environment variables |
+| [Observability](docs/observability.md) | Langfuse tracing (optional) |
 | [Troubleshooting](docs/troubleshooting.md) | Common errors and fixes |
 | [Documentation index](docs/README.md) | Full reading order |
 
@@ -48,3 +49,9 @@ uv run super-analyst chat
 ```bash
 uv run pytest tests -v
 ```
+
+60 unit tests cover routing, memory, intent, observability, and MCP helpers.
+
+## License
+
+[MIT](LICENSE)
