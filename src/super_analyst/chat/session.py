@@ -15,6 +15,9 @@ from super_analyst.graph import build_graph
 from super_analyst.llm.factory import get_llm
 from super_analyst.mcp.client import mcp_session
 from super_analyst.mcp.tools import McpTools
+from super_analyst.observability.bootstrap import flush_observability
+from super_analyst.observability.run_config import build_run_config, get_session_id
+from super_analyst.observability.spans import finalize_turn_holder, trace_turn
 from super_analyst.state import AgentState, initial_state
 
 
@@ -30,6 +33,7 @@ class ChatSession:
         self._graph: Any = None
         self._session_cm: Any = None
         self._session: Any = None
+        self._observability_session_id = get_session_id(self.settings.observability_session_id)
 
     async def __aenter__(self) -> Self:
         self._llm = get_llm(self.settings)
@@ -47,6 +51,7 @@ class ChatSession:
     ) -> None:
         if self._session_cm is not None:
             await self._session_cm.__aexit__(exc_type, exc, tb)
+        flush_observability()
 
     def clear(self) -> None:
         self.history.clear()
@@ -67,16 +72,32 @@ class ChatSession:
 
         display = StepDisplay()
         final_state: AgentState = dict(state)
+        run_config = build_run_config(self._observability_session_id)
 
-        async with asyncio.timeout(self.settings.agent_graph_timeout_sec):
-            if verbose:
-                with display.track():
-                    async for chunk in self._graph.astream(state, stream_mode="updates"):
-                        display.on_step(chunk)
+        async with trace_turn(
+            user_query,
+            session_id=self._observability_session_id,
+            max_sql_retries=self.settings.max_sql_retries,
+        ) as turn_holder:
+            async with asyncio.timeout(self.settings.agent_graph_timeout_sec):
+                if verbose:
+                    with display.track():
+                        async for chunk in self._graph.astream(
+                            state,
+                            config=run_config,
+                            stream_mode="updates",
+                        ):
+                            display.on_step(chunk)
+                            final_state = self._merge_state(final_state, chunk)
+                else:
+                    async for chunk in self._graph.astream(
+                        state,
+                        config=run_config,
+                        stream_mode="updates",
+                    ):
                         final_state = self._merge_state(final_state, chunk)
-            else:
-                async for chunk in self._graph.astream(state, stream_mode="updates"):
-                    final_state = self._merge_state(final_state, chunk)
+
+            finalize_turn_holder(turn_holder, final_state)
 
         if final_state.get("schema_context"):
             self.schema_context = final_state["schema_context"]

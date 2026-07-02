@@ -17,6 +17,7 @@ Welcome to the **super-analyst v0.1.0** documentation. This guide covers install
 7. **[Operations](operations.md)** — Dev vs production deployment
 8. **[Security](security.md)** — Secrets, read-only chain, production checklist
 9. **[Troubleshooting](troubleshooting.md)** — Common errors and fixes
+10. **[Observability](observability.md)** — Langfuse tracing, metrics, and quality evaluators
 
 ---
 
@@ -68,6 +69,7 @@ Welcome to the **super-analyst v0.1.0** documentation. This guide covers install
 | Intent heuristics safety net | Shipped |
 | OpenAI + Anthropic LLM | Shipped |
 | stdio + HTTP MCP transport | Shipped |
+| Langfuse observability (OTel + OpenInference) | Shipped |
 | Vector RAG / embeddings | Planned |
 | Web API | Planned |
 | Persistent chat history | Planned |

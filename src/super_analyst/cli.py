@@ -9,11 +9,15 @@ import sys
 from dotenv import load_dotenv
 
 from super_analyst.errors import format_user_error
-from super_analyst.runner import run_agent, run_chat_repl
 
 
 def main() -> None:
     load_dotenv()
+    from super_analyst.observability import init_observability
+
+    init_observability()
+    from super_analyst.runner import run_agent, run_chat_repl
+
     parser = argparse.ArgumentParser(
         description="Super Analyst — LangGraph agentic RAG over MCP"
     )

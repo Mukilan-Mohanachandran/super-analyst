@@ -13,6 +13,7 @@ from super_analyst.nodes.format_response import create_format_response_node
 from super_analyst.nodes.generate_sql import create_generate_sql_node
 from super_analyst.nodes.planner import create_planner_node
 from super_analyst.nodes.schema_discovery import create_schema_discovery_node
+from super_analyst.observability.spans import trace_node
 from super_analyst.state import AgentState
 
 
@@ -39,12 +40,12 @@ def build_graph(
     settings = settings or get_settings()
 
     graph = StateGraph(AgentState)
-    graph.add_node("planner", create_planner_node(llm))
-    graph.add_node("chat_response", create_chat_response_node(llm))
-    graph.add_node("schema_discovery", create_schema_discovery_node(mcp))
-    graph.add_node("generate_sql", create_generate_sql_node(llm))
-    graph.add_node("execute_mcp", create_execute_mcp_node(mcp))
-    graph.add_node("format_response", create_format_response_node(llm))
+    graph.add_node("planner", trace_node("planner", create_planner_node(llm)))
+    graph.add_node("chat_response", trace_node("chat_response", create_chat_response_node(llm)))
+    graph.add_node("schema_discovery", trace_node("schema_discovery", create_schema_discovery_node(mcp)))
+    graph.add_node("generate_sql", trace_node("generate_sql", create_generate_sql_node(llm)))
+    graph.add_node("execute_mcp", trace_node("execute_mcp", create_execute_mcp_node(mcp)))
+    graph.add_node("format_response", trace_node("format_response", create_format_response_node(llm)))
 
     graph.add_edge(START, "planner")
     graph.add_conditional_edges("planner", route_after_planner)

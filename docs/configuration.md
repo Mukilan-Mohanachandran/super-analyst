@@ -83,6 +83,15 @@ See [operations.md](operations.md) for deployment topology.
 | `AGENT_GRAPH_TIMEOUT_SEC` | `120` | Total workflow time cap |
 | `CHAT_HISTORY_MAX_TURNS` | `10` | In-session memory cap |
 | `CHAT_VERBOSE` | `true` | Show Rich step panels in chat mode |
+| `LANGFUSE_ENABLED` | `false` | Enable Langfuse tracing |
+| `LANGFUSE_PUBLIC_KEY` | — | Langfuse public API key |
+| `LANGFUSE_SECRET_KEY` | — | Langfuse secret API key |
+| `LANGFUSE_BASE_URL` | `https://cloud.langfuse.com` | Langfuse API URL |
+| `LANGFUSE_RELEASE` | `0.1.0` | Release label on traces |
+| `OBSERVABILITY_SAMPLE_RATE` | `1.0` | Trace sampling (0.0–1.0) |
+| `OBSERVABILITY_SESSION_ID` | auto UUID | Langfuse session ID for REPL grouping |
+
+See [observability.md](observability.md) for setup and dashboard guidance.
 
 ---
 

@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Langfuse observability** — OpenTelemetry + OpenInference tracing for turns, graph nodes, MCP tools, and LLM calls; deterministic scores for retries, errors, and routing; docs for UI LLM-as-judge evaluators
 - **`off_scope` intent** — politely refuses creative and general-knowledge requests (poems, jokes, weather, etc.) while keeping greetings and agent-capability questions on the fast path
 - Regex heuristics override misclassified off-scope queries even when the planner labels them `conversational`
 

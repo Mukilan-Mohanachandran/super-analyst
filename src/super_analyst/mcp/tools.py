@@ -11,6 +11,8 @@ from mcp import ClientSession
 from mcp.types import TextContent
 
 from super_analyst.config import Settings
+from super_analyst.observability.bootstrap import is_observability_enabled
+from super_analyst.observability.spans import trace_mcp_call
 
 TIMEOUT_PATTERNS = (
     r"query execution timed out",
@@ -42,6 +44,14 @@ class McpTools:
         self._settings = settings
 
     async def _call_tool(self, name: str, arguments: dict[str, Any] | None = None) -> Any:
+        if is_observability_enabled():
+            async with trace_mcp_call(name, arguments) as mcp_trace:
+                result = await self._invoke_tool(name, arguments)
+                mcp_trace.succeed(result)
+                return result
+        return await self._invoke_tool(name, arguments)
+
+    async def _invoke_tool(self, name: str, arguments: dict[str, Any] | None = None) -> Any:
         timeout = self._settings.mcp_call_timeout_sec or 35.0
         try:
             async with asyncio.timeout(timeout):

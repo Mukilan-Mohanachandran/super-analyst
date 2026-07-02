@@ -53,6 +53,20 @@ class Settings(BaseSettings):
     )
     chat_verbose: bool = Field(default=True, validation_alias="CHAT_VERBOSE")
 
+    langfuse_enabled: bool = Field(default=False, validation_alias="LANGFUSE_ENABLED")
+    langfuse_public_key: str | None = Field(default=None, validation_alias="LANGFUSE_PUBLIC_KEY")
+    langfuse_secret_key: str | None = Field(default=None, validation_alias="LANGFUSE_SECRET_KEY")
+    langfuse_base_url: str = Field(
+        default="https://cloud.langfuse.com", validation_alias="LANGFUSE_BASE_URL"
+    )
+    langfuse_release: str = Field(default="0.1.0", validation_alias="LANGFUSE_RELEASE")
+    observability_sample_rate: float = Field(
+        default=1.0, ge=0.0, le=1.0, validation_alias="OBSERVABILITY_SAMPLE_RATE"
+    )
+    observability_session_id: str | None = Field(
+        default=None, validation_alias="OBSERVABILITY_SESSION_ID"
+    )
+
     @model_validator(mode="after")
     def set_mcp_call_timeout_default(self) -> Settings:
         if self.mcp_call_timeout_sec is None:

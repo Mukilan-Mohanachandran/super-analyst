@@ -85,11 +85,23 @@ Each one-shot invocation opens and closes its own MCP session.
 
 ## Logging and observability
 
-| Layer | Logging |
-|-------|---------|
-| super-analyst | Rich step panels on stderr; no structured JSON logs in v0.1.0 |
+| Layer | Observability |
+|-------|----------------|
+| super-analyst | Rich step panels on stderr; optional **Langfuse** tracing (OpenTelemetry + OpenInference) |
 | psql-mcp | Structured `mcp_tool_call` audit logs to stdout |
-| LLM providers | Provider dashboards (OpenAI/Anthropic usage pages) |
+| LLM providers | Provider dashboards + Langfuse LLM span cost/token data |
+
+### Langfuse (recommended for production)
+
+Enable tracing to capture turn latency, per-node breakdown, MCP tool calls, token cost, retries, and routing decisions:
+
+```env
+LANGFUSE_ENABLED=true
+LANGFUSE_PUBLIC_KEY=pk-lf-...
+LANGFUSE_SECRET_KEY=sk-lf-...
+```
+
+See [observability.md](observability.md) for metrics, quality evaluators, and production checklist.
 
 Enable MCP SQL preview for debugging only:
 
@@ -99,10 +111,6 @@ LOG_LEVEL=DEBUG
 ```
 
 (on the MCP server, not super-analyst)
-
-### Future: LangSmith
-
-LangSmith tracing can be enabled via LangChain environment variables when needed. Not configured in v0.1.0.
 
 ---
 
@@ -114,7 +122,7 @@ uv run pytest tests -v
 uv run ruff check src tests
 ```
 
-42 unit tests cover routing, memory, intent, display, and MCP helpers. No integration tests require a live database in the default suite.
+60 unit tests cover routing, memory, intent, display, observability, and MCP helpers. No integration tests require a live database in the default suite.
 
 ---
 
