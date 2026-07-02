@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     agent_graph_timeout_sec: float = Field(
         default=120.0, ge=1.0, validation_alias="AGENT_GRAPH_TIMEOUT_SEC"
     )
+    chat_history_max_turns: int = Field(
+        default=10, ge=1, validation_alias="CHAT_HISTORY_MAX_TURNS"
+    )
+    chat_verbose: bool = Field(default=True, validation_alias="CHAT_VERBOSE")
 
     @model_validator(mode="after")
     def set_mcp_call_timeout_default(self) -> Settings:

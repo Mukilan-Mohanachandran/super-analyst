@@ -5,7 +5,10 @@ If results were truncated, mention that. If the query failed after retries, expl
 what was attempted and suggest how the user might refine their question.
 """
 
-RESPONSE_USER = """User question: {user_query}
+RESPONSE_USER = """Prior conversation:
+{chat_history}
+
+Current question: {user_query}
 
 SQL executed:
 {sql_draft}

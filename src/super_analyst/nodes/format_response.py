@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 from super_analyst.prompts.response import (
     ERROR_SECTION,
@@ -39,6 +39,7 @@ def create_format_response_node(llm: BaseChatModel):
             SystemMessage(content=RESPONSE_SYSTEM),
             HumanMessage(
                 content=RESPONSE_USER.format(
+                    chat_history=state.get("chat_history") or "(no prior conversation)",
                     user_query=state["user_query"],
                     sql_draft=state.get("sql_draft", ""),
                     raw_result=raw_json,
@@ -47,6 +48,13 @@ def create_format_response_node(llm: BaseChatModel):
             ),
         ]
         response = await llm.ainvoke(messages)
-        return {"final_response": str(response.content)}
+        text = str(response.content)
+        return {
+            "final_response": text,
+            "messages": [
+                HumanMessage(content=state["user_query"]),
+                AIMessage(content=text),
+            ],
+        }
 
     return format_response

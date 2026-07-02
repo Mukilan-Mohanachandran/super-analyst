@@ -15,10 +15,19 @@ Timeout-safe SQL:
 - Narrow date ranges when possible.
 - Apply spatial filters before heavy JOINs.
 
+Schema introspection:
+- For "list tables" or "table names", query information_schema.tables or use table
+  names from schema context, e.g.:
+  SELECT table_name FROM information_schema.tables
+  WHERE table_schema = 'public' AND table_type = 'BASE TABLE' ORDER BY table_name
+
 Output ONLY the SQL in a ```sql fenced code block.
 """
 
-SQL_GENERATOR_USER = """User question:
+SQL_GENERATOR_USER = """Prior conversation:
+{chat_history}
+
+Current question:
 {user_query}
 
 Schema context:

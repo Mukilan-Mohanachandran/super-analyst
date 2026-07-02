@@ -9,6 +9,8 @@ from langgraph.graph.message import add_messages
 
 class AgentState(TypedDict, total=False):
     user_query: str
+    chat_history: str
+    intent: str
     plan: str
     needs_schema: bool
     schema_context: str
@@ -24,6 +26,8 @@ class AgentState(TypedDict, total=False):
 def initial_state(user_query: str) -> AgentState:
     return {
         "user_query": user_query,
+        "chat_history": "(no prior conversation)",
+        "intent": "analytics",
         "plan": "",
         "needs_schema": True,
         "schema_context": "",

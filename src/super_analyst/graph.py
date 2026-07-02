@@ -7,6 +7,7 @@ from langgraph.graph import END, START, StateGraph
 
 from super_analyst.config import Settings, get_settings
 from super_analyst.mcp.tools import McpTools
+from super_analyst.nodes.chat_response import create_chat_response_node
 from super_analyst.nodes.execute_mcp import create_execute_mcp_node
 from super_analyst.nodes.format_response import create_format_response_node
 from super_analyst.nodes.generate_sql import create_generate_sql_node
@@ -16,6 +17,8 @@ from super_analyst.state import AgentState
 
 
 def route_after_planner(state: AgentState) -> str:
+    if state.get("intent") in ("conversational", "meta"):
+        return "chat_response"
     if state.get("needs_schema", True):
         return "schema_discovery"
     return "generate_sql"
@@ -37,6 +40,7 @@ def build_graph(
 
     graph = StateGraph(AgentState)
     graph.add_node("planner", create_planner_node(llm))
+    graph.add_node("chat_response", create_chat_response_node(llm))
     graph.add_node("schema_discovery", create_schema_discovery_node(mcp))
     graph.add_node("generate_sql", create_generate_sql_node(llm))
     graph.add_node("execute_mcp", create_execute_mcp_node(mcp))
@@ -44,6 +48,7 @@ def build_graph(
 
     graph.add_edge(START, "planner")
     graph.add_conditional_edges("planner", route_after_planner)
+    graph.add_edge("chat_response", END)
     graph.add_edge("schema_discovery", "generate_sql")
     graph.add_edge("generate_sql", "execute_mcp")
     graph.add_conditional_edges(

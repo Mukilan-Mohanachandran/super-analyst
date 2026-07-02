@@ -39,6 +39,7 @@ def create_generate_sql_node(llm: BaseChatModel):
             SystemMessage(content=SQL_GENERATOR_SYSTEM),
             HumanMessage(
                 content=SQL_GENERATOR_USER.format(
+                    chat_history=state.get("chat_history") or "(no prior conversation)",
                     user_query=state["user_query"],
                     schema_context=state.get("schema_context") or "(no schema context)",
                     retry_section=retry_section,

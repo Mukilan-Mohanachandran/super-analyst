@@ -7,14 +7,28 @@ from super_analyst.state import initial_state
 
 def test_route_after_planner_needs_schema():
     state = initial_state("count violations")
+    state["intent"] = "analytics"
     state["needs_schema"] = True
     assert route_after_planner(state) == "schema_discovery"
 
 
 def test_route_after_planner_skip_schema():
     state = initial_state("count violations")
+    state["intent"] = "analytics"
     state["needs_schema"] = False
     assert route_after_planner(state) == "generate_sql"
+
+
+def test_route_after_planner_conversational():
+    state = initial_state("hey how are you")
+    state["intent"] = "conversational"
+    assert route_after_planner(state) == "chat_response"
+
+
+def test_route_after_planner_meta():
+    state = initial_state("what tools do you have?")
+    state["intent"] = "meta"
+    assert route_after_planner(state) == "chat_response"
 
 
 def test_route_after_execute_retries_on_column_error():

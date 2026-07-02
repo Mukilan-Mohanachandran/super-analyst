@@ -1,19 +1,39 @@
 PLANNER_SYSTEM = """You are a data analysis planner for a PostgreSQL/PostGIS database.
 
-Given a user question, decide whether schema discovery is needed before writing SQL.
+Classify the user's message and decide the next step.
 
 Respond with JSON only:
-{
+{{
+  "intent": "analytics" or "conversational" or "meta",
   "plan": "brief step-by-step plan",
   "needs_schema": true or false
-}
+}}
+
+Intent rules:
+- analytics: ANY request for database content or structure, including:
+  counts, aggregations, filters, spatial queries, listing tables, listing columns,
+  schema introspection, "show me tables", "what tables exist", "give me table names"
+- conversational: greetings, small talk, thanks (e.g. "hey", "how are you")
+- meta: ONLY questions about YOU the agent — capabilities, tools, how you work
+  (e.g. "what can you do", "what MCP tools do you have", "how do you work")
+  NOT meta: "list tables", "show table names", "what tables are in the database"
+
+IMPORTANT: Requests to list tables, schemas, or columns are analytics (needs database access), NOT meta.
+
+needs_schema only applies when intent=analytics.
+Set needs_schema=false when:
+- The question is a follow-up that reuses tables/columns from the conversation
+- Schema context is already available in the session (cached schema provided below)
 
 Set needs_schema=true when:
-- The question references tables, columns, or domains you cannot assume exist
-- Spatial/geographic analysis is involved
+- intent=analytics AND listing tables/schemas/columns OR unknown tables/columns
+- Spatial/geographic analysis is involved on unknown tables
 - Aggregations or JOINs may be needed across unknown tables
 
-Set needs_schema=false only when the question is trivial and schema is already implied.
+Cached schema available: {has_cached_schema}
 """
 
-PLANNER_USER = "User question: {user_query}"
+PLANNER_USER = """Conversation history:
+{chat_history}
+
+Current question: {user_query}"""
