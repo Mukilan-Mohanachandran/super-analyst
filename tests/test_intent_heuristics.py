@@ -2,6 +2,7 @@
 
 from super_analyst.nodes.intent_heuristics import (
     looks_like_analytics_query,
+    looks_like_off_scope_query,
     refine_intent,
 )
 
@@ -44,3 +45,27 @@ def test_refine_keeps_true_meta():
         has_cached_schema=False,
     )
     assert result["intent"] == "meta"
+
+
+def test_poem_is_off_scope():
+    assert looks_like_off_scope_query("no tell me a poem")
+
+
+def test_joke_is_off_scope():
+    assert looks_like_off_scope_query("write me a joke")
+
+
+def test_tell_me_about_table_stays_analytics():
+    assert looks_like_analytics_query("tell me about the users table")
+    assert not looks_like_off_scope_query("tell me about the users table")
+
+
+def test_refine_overrides_conversational_for_poem():
+    result = refine_intent(
+        "no tell me a poem",
+        "(no prior conversation)",
+        {"intent": "conversational", "plan": "Share poem", "needs_schema": False},
+        has_cached_schema=False,
+    )
+    assert result["intent"] == "off_scope"
+    assert result["needs_schema"] is False

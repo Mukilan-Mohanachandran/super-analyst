@@ -17,7 +17,7 @@ def format_step(node: str, update: dict[str, Any]) -> str:
         plan = update.get("plan", "")
         needs = update.get("needs_schema", True)
         intent = update.get("intent", "analytics")
-        if intent in ("conversational", "meta"):
+        if intent in ("conversational", "meta", "off_scope"):
             schema_note = f"intent={intent} (fast path, no SQL)"
         else:
             schema_note = "needs schema discovery" if needs else "using cached schema"

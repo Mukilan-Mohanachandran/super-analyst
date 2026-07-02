@@ -17,7 +17,7 @@ from super_analyst.state import AgentState
 
 
 def route_after_planner(state: AgentState) -> str:
-    if state.get("intent") in ("conversational", "meta"):
+    if state.get("intent") in ("conversational", "meta", "off_scope"):
         return "chat_response"
     if state.get("needs_schema", True):
         return "schema_discovery"

@@ -64,7 +64,7 @@ Welcome to the **super-analyst v0.1.0** documentation. This guide covers install
 | Interactive chat REPL | Shipped |
 | In-session memory | Shipped |
 | Rich step visibility | Shipped |
-| Intent routing (analytics / chat / meta) | Shipped |
+| Intent routing (analytics / chat / meta / off_scope) | Shipped |
 | Intent heuristics safety net | Shipped |
 | OpenAI + Anthropic LLM | Shipped |
 | stdio + HTTP MCP transport | Shipped |

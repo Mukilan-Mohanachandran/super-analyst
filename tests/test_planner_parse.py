@@ -18,6 +18,13 @@ def test_parse_meta_intent():
     assert result["needs_schema"] is False
 
 
+def test_parse_off_scope_intent():
+    content = '{"intent": "off_scope", "plan": "Decline poem request", "needs_schema": false}'
+    result = parse_planner_response(content, has_cached_schema=False)
+    assert result["intent"] == "off_scope"
+    assert result["needs_schema"] is False
+
+
 def test_parse_analytics_intent():
     content = '{"intent": "analytics", "plan": "Count rows", "needs_schema": true}'
     result = parse_planner_response(content, has_cached_schema=False)

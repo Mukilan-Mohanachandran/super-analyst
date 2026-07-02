@@ -22,7 +22,7 @@ super-analyst does **not** handle vector search, embeddings, or document chunkin
 ```mermaid
 flowchart TD
     Start[START] --> planner
-    planner -->|conversational_or_meta| chat_response
+    planner -->|conversational_meta_or_off_scope| chat_response
     planner -->|analytics_needs_schema| schema_discovery
     planner -->|analytics_cached_schema| generate_sql
     schema_discovery --> generate_sql
@@ -44,7 +44,7 @@ flowchart TD
 | `generate_sql` | LLM writes read-only PostGIS-aware SELECT |
 | `execute_mcp` | Run SQL via `execute_sql` MCP tool |
 | `format_response` | Convert query results to natural language |
-| `chat_response` | Direct LLM reply for conversational/meta (no database) |
+| `chat_response` | Direct LLM reply for conversational/meta/off_scope (no database) |
 
 See [agent-workflow.md](agent-workflow.md) for routing and retry details.
 
@@ -55,10 +55,11 @@ See [agent-workflow.md](agent-workflow.md) for routing and retry details.
 | Intent | Examples | Path | MCP/SQL |
 |--------|----------|------|---------|
 | `analytics` | counts, filters, list tables, spatial queries | Full pipeline | Yes |
-| `conversational` | greetings, small talk | planner → chat_response | No |
+| `conversational` | greetings, thanks, brief pleasantries | planner → chat_response | No |
 | `meta` | "what tools do you have", "how do you work" | planner → chat_response | No |
+| `off_scope` | poems, jokes, general knowledge, unrelated tasks | planner → chat_response (refusal) | No |
 
-Schema and table listing requests are **analytics**, not meta. Intent heuristics provide a regex safety net when the LLM misclassifies.
+Schema and table listing requests are **analytics**, not meta. Intent heuristics provide a regex safety net when the LLM misclassifies. Creative or general requests are routed to `off_scope` even if the LLM labels them conversational.
 
 ---
 
@@ -70,7 +71,7 @@ State travels through every node (`src/super_analyst/state.py`):
 |-------|------|---------|
 | `user_query` | str | Current user message |
 | `chat_history` | str | Formatted prior turns for prompts |
-| `intent` | str | `analytics`, `conversational`, or `meta` |
+| `intent` | str | `analytics`, `conversational`, `meta`, or `off_scope` |
 | `plan` | str | Planner output |
 | `needs_schema` | bool | Whether to run schema_discovery |
 | `schema_context` | str | MCP introspection results |

@@ -31,6 +31,12 @@ def test_route_after_planner_meta():
     assert route_after_planner(state) == "chat_response"
 
 
+def test_route_after_planner_off_scope():
+    state = initial_state("tell me a poem")
+    state["intent"] = "off_scope"
+    assert route_after_planner(state) == "chat_response"
+
+
 def test_route_after_execute_retries_on_column_error():
     settings = Settings(max_sql_retries=3)
     state = initial_state("test")

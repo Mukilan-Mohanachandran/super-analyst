@@ -29,6 +29,7 @@ ANALYTICS_PATTERNS = [
     r"\bfrom\b.*\btable\b",
     r"\bretrieve\b.*\b(data|tables?|results?)\b",
     r"\bget\b.*\b(data|tables?|count)\b",
+    r"\btell me about\b.*\btable\b",
 ]
 
 # About the agent itself — meta only when no analytics patterns match
@@ -61,6 +62,24 @@ PRIOR_DATA_TOPIC_PATTERNS = [
     r"\blist\b",
 ]
 
+# Creative or general requests outside database analysis
+OFF_SCOPE_PATTERNS = [
+    r"\bpoem\b",
+    r"\bpoetry\b",
+    r"\bjoke\b",
+    r"\bhaiku\b",
+    r"\briddle\b",
+    r"\bstory\b",
+    r"\brecipe\b",
+    r"\bweather\b",
+    r"\btranslate\b",
+    r"\bwrite (me )?a (poem|joke|story|song|haiku)\b",
+    r"\btell me a (poem|joke|story|song|haiku|riddle)\b",
+    r"\bgeneral knowledge\b",
+    r"\bwho (is|was) (the )?(president|king|queen)\b",
+    r"\bhelp (me )?with (python|javascript|java|coding|homework)\b",
+]
+
 
 def _matches(patterns: list[str], text: str) -> bool:
     return any(re.search(p, text, re.I) for p in patterns)
@@ -72,6 +91,10 @@ def looks_like_analytics_query(user_query: str) -> bool:
 
 def looks_like_meta_query(user_query: str) -> bool:
     return _matches(META_PATTERNS, user_query)
+
+
+def looks_like_off_scope_query(user_query: str) -> bool:
+    return _matches(OFF_SCOPE_PATTERNS, user_query)
 
 
 def looks_like_data_followup(user_query: str, chat_history: str) -> bool:
@@ -103,6 +126,10 @@ def refine_intent(
 
     if looks_like_data_followup(query, history):
         result = {**result, "intent": "analytics", "needs_schema": not has_cached_schema}
+        return result
+
+    if looks_like_off_scope_query(query) and not looks_like_meta_query(query):
+        result = {**result, "intent": "off_scope", "needs_schema": False}
         return result
 
     if result.get("intent") == "meta" and not looks_like_meta_query(query):

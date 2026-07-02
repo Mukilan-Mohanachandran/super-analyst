@@ -48,3 +48,12 @@ def test_format_planner_conversational_intent():
     )
     assert "fast path" in text
     assert "conversational" in text
+
+
+def test_format_planner_off_scope_intent():
+    text = format_step(
+        "planner",
+        {"plan": "Decline poem", "intent": "off_scope", "needs_schema": False},
+    )
+    assert "fast path" in text
+    assert "off_scope" in text

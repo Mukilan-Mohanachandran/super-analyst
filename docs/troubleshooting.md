@@ -86,9 +86,23 @@ Also simplify the question or reduce `MAX_SQL_RETRIES`.
 
 ### Agent says "let me retrieve" but never queries database
 
-**Cause:** Same as above — conversational/meta fast path for a data request.
+**Cause:** Same as above — conversational/meta/off_scope fast path for a data request.
 
 **Fix:** Same as table listing issue. Verify planner shows `intent=analytics`.
+
+---
+
+### Agent answers off-topic requests (poems, jokes, general knowledge)
+
+**Cause:** Request was classified as `conversational` instead of `off_scope`, or an older build without refusal prompts.
+
+**Fix:**
+
+- Upgrade to latest — `off_scope` intent and heuristics refuse creative/general requests
+- Check step panel: should show `intent=off_scope`, not `intent=conversational`
+- Rephrase as a data question if you meant to query the database
+
+**Expected refusal example:** "tell me a poem" → polite decline and suggestion to ask about PostgreSQL/PostGIS data.
 
 ---
 

@@ -42,7 +42,13 @@ Progress renders on **stderr** via a live Rich panel. Final answers render on **
 
 ### Fast path (2 steps)
 
-For conversational/meta messages:
+For conversational, meta, and off-scope messages:
+
+| Intent | Example | Result |
+|--------|---------|--------|
+| `conversational` | "hey", "thanks" | Brief friendly reply |
+| `meta` | "what tools do you have?" | Capabilities explanation |
+| `off_scope` | "tell me a poem" | Polite refusal + redirect to data questions |
 
 ```
 planner → chat_response

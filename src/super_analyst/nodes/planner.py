@@ -12,7 +12,7 @@ from super_analyst.nodes.intent_heuristics import refine_intent
 from super_analyst.prompts.planner import PLANNER_SYSTEM, PLANNER_USER
 from super_analyst.state import AgentState
 
-VALID_INTENTS = frozenset({"analytics", "conversational", "meta"})
+VALID_INTENTS = frozenset({"analytics", "conversational", "meta", "off_scope"})
 
 
 def parse_planner_response(content: str, *, has_cached_schema: bool) -> dict:

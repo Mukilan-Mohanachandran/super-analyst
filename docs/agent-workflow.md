@@ -11,9 +11,9 @@ planner → [schema_discovery] → generate_sql → execute_mcp → format_respo
 
 ### planner
 
-- LLM classifies `intent` (`analytics`, `conversational`, `meta`)
+- LLM classifies `intent` (`analytics`, `conversational`, `meta`, `off_scope`)
 - Sets `needs_schema` for analytics queries
-- Intent heuristics override obvious misclassifications (table listing, data follow-ups)
+- Intent heuristics override obvious misclassifications (table listing, data follow-ups, off-scope creative requests)
 
 ### schema_discovery
 
@@ -44,8 +44,9 @@ Output: compact `schema_context` string cached in `ChatSession`.
 
 ### chat_response (fast path)
 
-- Single LLM call for `conversational` and `meta` intents
+- Single LLM call for `conversational`, `meta`, and `off_scope` intents
 - No MCP, no SQL
+- `off_scope` uses a refusal prompt (poems, jokes, general knowledge, etc.)
 
 ---
 
@@ -54,7 +55,7 @@ Output: compact `schema_context` string cached in `ChatSession`.
 ### After planner (`graph.py`)
 
 ```python
-if intent in ("conversational", "meta"):
+if intent in ("conversational", "meta", "off_scope"):
     → chat_response
 elif needs_schema:
     → schema_discovery
@@ -109,6 +110,7 @@ Default: `MAX_SQL_RETRIES=3`.
 
 - Table/schema listing → force `analytics`
 - "did you retrieve that?" after a data request → force `analytics`
+- Poems, jokes, stories, and similar creative requests → force `off_scope`
 - True meta ("what tools do you have") → keep `meta`
 
 Heuristics run after LLM planner output.
@@ -132,6 +134,13 @@ format_response → "232,142 violations today..."
 ```
 planner       → intent=conversational
 chat_response → "Hello! Ask me a data question..."
+```
+
+### Off-scope: "tell me a poem"
+
+```
+planner       → intent=off_scope
+chat_response → polite refusal + redirect to data questions
 ```
 
 ### Retry on timeout

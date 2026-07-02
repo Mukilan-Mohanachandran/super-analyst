@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`off_scope` intent** — politely refuses creative and general-knowledge requests (poems, jokes, weather, etc.) while keeping greetings and agent-capability questions on the fast path
+- Regex heuristics override misclassified off-scope queries even when the planner labels them `conversational`
+
 ### Documentation
 
 - Production documentation suite under `docs/` (9 topic guides)
